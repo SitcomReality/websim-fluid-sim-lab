@@ -22,6 +22,8 @@ body {
   top: 0;
   left: 0;
   z-index: 1;
+  /* Let the overlay receive pointer events, not the main drawing canvas */
+  pointer-events: none;
 }
 
 #overlay {
@@ -32,7 +34,8 @@ body {
   top: 0;
   left: 0;
   z-index: 2;
-  pointer-events: none;
+  /* Enable pointer events on the overlay so tools attached to it work */
+  pointer-events: auto;
 }
 
 #toolbar {
