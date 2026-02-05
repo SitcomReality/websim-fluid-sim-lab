@@ -63,12 +63,6 @@ body {
 }
 
 /* Active tools (Stream, Erase) */
-#toolbar button[data-tool="stream"],
-#toolbar button[data-tool="erase"] {
-  background: rgba(100, 200, 255, 0.15);
-  border-color: rgba(100, 200, 255, 0.3);
-}
-
 #toolbar button.active {
   background: rgba(255, 255, 255, 0.4);
   border-color: white;
@@ -76,10 +70,24 @@ body {
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
 }
 
-#toolbar button[data-tool="stream"].active,
-#toolbar button[data-tool="erase"].active {
-  background: rgba(100, 200, 255, 0.5);
-  border-color: rgba(150, 230, 255, 0.8);
+#toolbar button[data-material="sand"] {
+  background: rgba(194, 178, 128, 0.3);
+  border-color: rgba(194, 178, 128, 0.5);
+}
+
+#toolbar button[data-material="water"] {
+  background: rgba(64, 164, 223, 0.3);
+  border-color: rgba(64, 164, 223, 0.5);
+}
+
+#toolbar button[data-material="oil"] {
+  background: rgba(139, 90, 43, 0.3);
+  border-color: rgba(139, 90, 43, 0.5);
+}
+
+#toolbar button[data-material="wall"] {
+  background: rgba(100, 100, 100, 0.3);
+  border-color: rgba(100, 100, 100, 0.5);
 }
 
 #toolbar button:active {

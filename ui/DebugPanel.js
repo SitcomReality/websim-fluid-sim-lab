@@ -5,9 +5,9 @@ export class DebugPanel {
   
   update(stats) {
     this.statsDiv.innerHTML = `
-      <div>Particles: ${stats.particles}</div>
+      <div>Cells: ${stats.particles}</div>
       <div>FPS: ${stats.fps}</div>
-      <div>Solver: ${stats.solver}</div>
+      <div>Engine: ${stats.solver}</div>
       <div>Renderer: ${stats.renderer}</div>
     `;
   }

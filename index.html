@@ -11,25 +11,16 @@
   <canvas id="overlay"></canvas>
   
   <div id="toolbar">
-    <button data-tool="stream" class="active">Stream</button>
-    <button data-tool="erase">Erase</button>
-    <div style="width: 1px; background: rgba(255,255,255,0.2); margin: 0 4px;"></div>
-    <button data-tool="wall">Wall</button>
-    <button data-tool="outlet">Outlet</button>
-    <button data-tool="drain">Drain</button>
+    <button data-material="sand" class="active">Sand</button>
+    <button data-material="water">Water</button>
+    <button data-material="oil">Oil</button>
+    <button data-material="wall">Wall</button>
+    <button data-material="erase">Erase</button>
   </div>
 
   <div id="controls">
     <button id="clearBtn">Clear</button>
     <button id="toggleDebug">Stats</button>
-    <select id="solverSelect">
-      <option value="pbf">PBF</option>
-      <option value="sph">SPH</option>
-    </select>
-    <select id="rendererSelect">
-      <option value="particle">Particles</option>
-      <option value="metaball">Metaballs</option>
-    </select>
   </div>
 
   <div id="debug" class="hidden">
