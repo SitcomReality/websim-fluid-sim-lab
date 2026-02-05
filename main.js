@@ -3,6 +3,7 @@ import { PBFSolver } from './solvers/PBFSolver.js';
 import { SPHSolver } from './solvers/SPHSolver.js';
 import { ParticleRenderer } from './renderers/ParticleRenderer.js';
 import { MetaballRenderer } from './renderers/MetaballRenderer.js';
+import { GizmoRenderer } from './renderers/GizmoRenderer.js';
 import { ToolManager } from './tools/ToolManager.js';
 import { DebugPanel } from './ui/DebugPanel.js';
 import { Config } from './utils/Config.js';

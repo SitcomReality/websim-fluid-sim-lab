@@ -5,19 +5,15 @@ export class OutletTool {
     this.canvas = canvas;
     this.particleSystem = particleSystem;
     this.isActive = false;
-    this.outlets = [];
-    this.spawnTimer = 0;
-    this.spawnInterval = 0.1;
   }
   
   activate() {
     this.isActive = true;
     this.handleClick = (e) => {
       const rect = this.canvas.getBoundingClientRect();
-      this.outlets.push({
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top
-      });
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      this.particleSystem.addOutlet(x, y);
     };
     this.canvas.addEventListener('pointerdown', this.handleClick);
   }
@@ -27,13 +23,5 @@ export class OutletTool {
     this.canvas.removeEventListener('pointerdown', this.handleClick);
   }
   
-  update(dt) {
-    this.spawnTimer += dt;
-    if (this.spawnTimer >= this.spawnInterval) {
-      this.outlets.forEach(o => {
-        this.particleSystem.addParticles(o.x, o.y, 1);
-      });
-      this.spawnTimer = 0;
-    }
-  }
+  update(dt) {}
 }

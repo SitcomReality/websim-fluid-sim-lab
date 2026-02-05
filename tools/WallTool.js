@@ -19,8 +19,28 @@ export class WallTool {
     };
     this.handlePointerMove = (e) => {
       if (this.isDrawing) {
+        const rect = this.canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        // Interpolate to draw smooth solid lines
+        const dist = Math.hypot(x - this.mousePos.x, y - this.mousePos.y);
+        const step = Config.PARTICLE_RADIUS;
+        
+        if (dist > step) {
+          const steps = Math.floor(dist / step);
+          for (let i = 0; i <= steps; i++) {
+            const t = i / steps;
+            this.placeWall(
+              this.mousePos.x + (x - this.mousePos.x) * t,
+              this.mousePos.y + (y - this.mousePos.y) * t
+            );
+          }
+        } else {
+          this.placeWall(x, y);
+        }
+        
         this.updateMousePos(e);
-        this.placeWall(this.mousePos.x, this.mousePos.y);
       }
     };
     this.handlePointerUp = () => this.isDrawing = false;

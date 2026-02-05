@@ -8,13 +8,15 @@
 </head>
 <body>
   <canvas id="canvas"></canvas>
+  <canvas id="overlay"></canvas>
   
   <div id="toolbar">
     <button data-tool="stream" class="active">Stream</button>
-    <button data-tool="drain">Drain</button>
+    <button data-tool="erase">Erase</button>
+    <div style="width: 1px; background: rgba(255,255,255,0.2); margin: 0 4px;"></div>
     <button data-tool="wall">Wall</button>
     <button data-tool="outlet">Outlet</button>
-    <button data-tool="erase">Erase</button>
+    <button data-tool="drain">Drain</button>
   </div>
 
   <div id="controls">

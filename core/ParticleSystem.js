@@ -17,7 +17,8 @@ export class Particle {
 export class ParticleSystem {
   constructor() {
     this.particles = [];
-    this.obstacles = []; // Walls, drains, outlets
+    this.outlets = [];
+    this.drains = [];
   }
   
   addParticle(x, y, isStatic = false) {
