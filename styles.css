@@ -46,6 +46,8 @@ body {
   padding: 10px;
   border-radius: 12px;
   backdrop-filter: blur(10px);
+  z-index: 20; /* above canvases */
+  pointer-events: auto;
 }
 
 #toolbar button {
@@ -91,6 +93,8 @@ body {
   display: flex;
   gap: 8px;
   flex-direction: column;
+  z-index: 21; /* above toolbar and canvases */
+  pointer-events: auto;
 }
 
 #controls button,
@@ -117,6 +121,8 @@ body {
   line-height: 1.6;
   font-family: 'Space Mono', monospace;
   min-width: 200px;
+  z-index: 22; /* highest so debug is always on top */
+  pointer-events: auto;
 }
 
 #debug.hidden {
