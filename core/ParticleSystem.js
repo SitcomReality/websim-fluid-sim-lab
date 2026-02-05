@@ -19,6 +19,7 @@ export class ParticleSystem {
     this.particles = [];
     this.outlets = [];
     this.drains = [];
+    this.obstacles = [];
     this.initWallGrid();
   }
 
@@ -47,6 +48,9 @@ export class ParticleSystem {
   clear() {
     this.particles = [];
     this.wallGrid.fill(0);
+    this.clearOutlets();
+    this.clearDrains();
+    this.obstacles.length = 0;
   }
 
   setWall(x, y, value = 1) {
@@ -65,11 +69,27 @@ export class ParticleSystem {
     }
     return false;
   }
-  
+
+  addOutlet(x, y, radius = 16) {
+    this.outlets.push({ x, y, radius });
+  }
+
+  addDrain(x, y, radius = 16) {
+    this.drains.push({ x, y, radius });
+  }
+
+  clearOutlets() {
+    this.outlets.length = 0;
+  }
+
+  clearDrains() {
+    this.drains.length = 0;
+  }
+
   addObstacle(obstacle) {
     this.obstacles.push(obstacle);
   }
-  
+
   removeObstacle(index) {
     this.obstacles.splice(index, 1);
   }
