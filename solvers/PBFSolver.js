@@ -19,6 +19,11 @@ export class PBFSolver {
     
     // Predict positions
     for (const p of particles) {
+      if (p.isStatic) {
+        p.predictedPosition.set(p.position.x, p.position.y);
+        p.velocity.set(0, 0);
+        continue;
+      }
       p.velocity.add(new Vector2(p.force.x, p.force.y).scale(dt / p.mass));
       p.velocity.scale(Config.DAMPING);
       p.predictedPosition.set(
@@ -62,6 +67,8 @@ export class PBFSolver {
       
       // Calculate position corrections
       for (const pi of particles) {
+        if (pi.isStatic) continue;
+
         const neighbors = this.spatialHash.getNearby(
           pi.predictedPosition.x,
           pi.predictedPosition.y,

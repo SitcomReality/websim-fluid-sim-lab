@@ -30,7 +30,7 @@ export class MetaballRenderer {
       precision mediump float;
       varying vec2 v_position;
       uniform vec2 u_resolution;
-      uniform vec2 u_particles[${Config.MAX_PARTICLES || 2000}];
+      uniform vec2 u_particles[100];
       uniform int u_particleCount;
       uniform float u_radius;
       uniform vec3 u_color;
@@ -40,23 +40,22 @@ export class MetaballRenderer {
         pixelPos.y = u_resolution.y - pixelPos.y;
         
         float sum = 0.0;
-        for (int i = 0; i < ${Config.MAX_PARTICLES || 2000}; i++) {
+        for (int i = 0; i < 100; i++) {
           if (i >= u_particleCount) break;
           
           vec2 diff = pixelPos - u_particles[i];
           float distSq = dot(diff, diff);
           
-          if (distSq < u_radius * u_radius * 4.0) {
+          if (distSq < u_radius * u_radius * 9.0) {
             sum += (u_radius * u_radius) / (distSq + 1.0);
           }
         }
         
-        float threshold = 1.0;
+        float threshold = 0.5;
         if (sum > threshold) {
-          float intensity = smoothstep(threshold, threshold * 2.0, sum);
-          gl_FragColor = vec4(u_color * (0.8 + 0.2 * intensity), 1.0);
+          gl_FragColor = vec4(u_color, 1.0);
         } else {
-          gl_FragColor = vec4(0, 0, 0, 1);
+          gl_FragColor = vec4(0.05, 0.05, 0.1, 1.0);
         }
       }
     `;
@@ -88,6 +87,8 @@ export class MetaballRenderer {
     const vs = this.createShader(gl.VERTEX_SHADER, vsSource);
     const fs = this.createShader(gl.FRAGMENT_SHADER, fsSource);
     
+    if (!vs || !fs) return null;
+
     const program = gl.createProgram();
     gl.attachShader(program, vs);
     gl.attachShader(program, fs);
@@ -118,7 +119,9 @@ export class MetaballRenderer {
   
   render() {
     const gl = this.gl;
-    const particles = this.particleSystem.particles;
+    if (!this.program) return;
+    
+    const particles = this.particleSystem.particles.filter(p => !p.isStatic);
     
     gl.clearColor(...Config.BACKGROUND_COLOR, 1);
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -128,7 +131,7 @@ export class MetaballRenderer {
     gl.useProgram(this.program);
     
     // Prepare particle positions
-    const maxParticles = Math.min(particles.length, Config.MAX_PARTICLES || 2000);
+    const maxParticles = Math.min(particles.length, 100);
     const positions = new Float32Array(maxParticles * 2);
     for (let i = 0; i < maxParticles; i++) {
       positions[i * 2] = particles[i].position.x;

@@ -64,6 +64,10 @@ export class SPHSolver {
     
     // Integrate
     for (const p of particles) {
+      if (p.isStatic) {
+        p.velocity.set(0, 0);
+        continue;
+      }
       p.velocity.add(new Vector2(p.force.x, p.force.y).scale(dt / p.mass));
       p.velocity.scale(Config.DAMPING);
       p.position.add(new Vector2(p.velocity.x, p.velocity.y).scale(dt));

@@ -19,13 +19,16 @@ export class ParticleRenderer {
     // Vertex shader
     const vsSource = `
       attribute vec2 a_position;
+      attribute float a_static;
       uniform vec2 u_resolution;
       uniform float u_pointSize;
+      varying float v_static;
       
       void main() {
         vec2 clipSpace = (a_position / u_resolution) * 2.0 - 1.0;
         gl_Position = vec4(clipSpace * vec2(1, -1), 0, 1);
         gl_PointSize = u_pointSize;
+        v_static = a_static;
       }
     `;
     
@@ -33,6 +36,7 @@ export class ParticleRenderer {
     const fsSource = `
       precision mediump float;
       uniform vec3 u_color;
+      varying float v_static;
       
       void main() {
         vec2 coord = gl_PointCoord - vec2(0.5);
@@ -40,14 +44,20 @@ export class ParticleRenderer {
         if (dist > 0.5) discard;
         
         float alpha = 1.0 - smoothstep(0.3, 0.5, dist);
-        gl_FragColor = vec4(u_color, alpha);
+        vec3 color = u_color;
+        if (v_static > 0.5) {
+          color = vec3(0.5, 0.5, 0.5);
+        }
+        gl_FragColor = vec4(color, alpha);
       }
     `;
     
     this.program = this.createProgram(vsSource, fsSource);
     
     this.positionBuffer = gl.createBuffer();
+    this.staticBuffer = gl.createBuffer();
     this.positionLocation = gl.getAttribLocation(this.program, 'a_position');
+    this.staticLocation = gl.getAttribLocation(this.program, 'a_static');
     this.resolutionLocation = gl.getUniformLocation(this.program, 'u_resolution');
     this.pointSizeLocation = gl.getUniformLocation(this.program, 'u_pointSize');
     this.colorLocation = gl.getUniformLocation(this.program, 'u_color');
@@ -102,9 +112,11 @@ export class ParticleRenderer {
     
     // Prepare position data
     const positions = new Float32Array(particles.length * 2);
+    const statics = new Float32Array(particles.length);
     for (let i = 0; i < particles.length; i++) {
       positions[i * 2] = particles[i].position.x;
       positions[i * 2 + 1] = particles[i].position.y;
+      statics[i] = particles[i].isStatic ? 1.0 : 0.0;
     }
     
     gl.useProgram(this.program);
@@ -112,9 +124,14 @@ export class ParticleRenderer {
     // Upload positions
     gl.bindBuffer(gl.ARRAY_BUFFER, this.positionBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, positions, gl.DYNAMIC_DRAW);
-    
     gl.enableVertexAttribArray(this.positionLocation);
     gl.vertexAttribPointer(this.positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+    // Upload static info
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.staticBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, statics, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(this.staticLocation);
+    gl.vertexAttribPointer(this.staticLocation, 1, gl.FLOAT, false, 0, 0);
     
     // Set uniforms
     gl.uniform2f(this.resolutionLocation, this.canvas.width, this.canvas.height);

@@ -57,7 +57,5 @@ export class EraseTool {
     this.particleSystem.particles = this.particleSystem.particles.filter(p => {
       return Vector2.distSq(p.position, erasePos) > radiusSq;
     });
-    
-    // TODO: Also erase walls/outlets/drains
   }
 }
