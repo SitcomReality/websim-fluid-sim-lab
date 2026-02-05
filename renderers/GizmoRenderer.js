@@ -1,3 +1,5 @@
+import { Config } from '../utils/Config.js';
+
 export class GizmoRenderer {
   constructor(canvas, particleSystem) {
     this.canvas = canvas;
@@ -13,6 +15,7 @@ export class GizmoRenderer {
     this.canvas.height = window.innerHeight * dpr;
     this.canvas.style.width = window.innerWidth + 'px';
     this.canvas.style.height = window.innerHeight + 'px';
+    this.ctx.setTransform(1, 0, 0, 1, 0, 0); // reset any previous scaling
     this.ctx.scale(dpr, dpr);
   }
   
