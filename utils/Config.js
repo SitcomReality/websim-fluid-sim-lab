@@ -29,6 +29,9 @@ export const Config = {
   HEIGHT: window.innerHeight,
   DAMPING: 0.99,
 
+  // Wall Grid
+  GRID_RESOLUTION: 10,
+
   // Limits
   MAX_PARTICLES: 2000,
   METABALL_MAX_PARTICLES: 100, // Brute force is slow, keep this low

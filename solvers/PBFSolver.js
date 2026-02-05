@@ -129,30 +129,56 @@ export class PBFSolver {
   
   handleBoundaries() {
     const restitution = 0.3;
+    const r = Config.PARTICLE_RADIUS;
     
     for (const p of this.particleSystem.particles) {
-      // Bottom
-      if (p.position.y > Config.HEIGHT - Config.PARTICLE_RADIUS) {
-        p.position.y = Config.HEIGHT - Config.PARTICLE_RADIUS;
+      if (p.isStatic) continue;
+
+      // World Bounds
+      if (p.position.y > Config.HEIGHT - r) {
+        p.position.y = Config.HEIGHT - r;
+        p.velocity.y *= -restitution;
+      } else if (p.position.y < r) {
+        p.position.y = r;
         p.velocity.y *= -restitution;
       }
       
-      // Top
-      if (p.position.y < Config.PARTICLE_RADIUS) {
-        p.position.y = Config.PARTICLE_RADIUS;
-        p.velocity.y *= -restitution;
-      }
-      
-      // Right
-      if (p.position.x > Config.WIDTH - Config.PARTICLE_RADIUS) {
-        p.position.x = Config.WIDTH - Config.PARTICLE_RADIUS;
+      if (p.position.x > Config.WIDTH - r) {
+        p.position.x = Config.WIDTH - r;
+        p.velocity.x *= -restitution;
+      } else if (p.position.x < r) {
+        p.position.x = r;
         p.velocity.x *= -restitution;
       }
-      
-      // Left
-      if (p.position.x < Config.PARTICLE_RADIUS) {
-        p.position.x = Config.PARTICLE_RADIUS;
-        p.velocity.x *= -restitution;
+
+      // Grid Walls
+      if (this.particleSystem.isWall(p.position.x, p.position.y)) {
+        // Find normal by checking neighbors
+        const res = Config.GRID_RESOLUTION;
+        const left = this.particleSystem.isWall(p.position.x - res, p.position.y);
+        const right = this.particleSystem.isWall(p.position.x + res, p.position.y);
+        const top = this.particleSystem.isWall(p.position.x, p.position.y - res);
+        const bottom = this.particleSystem.isWall(p.position.x, p.position.y + res);
+        
+        let nx = 0, ny = 0;
+        if (left && !right) nx = 1; else if (!left && right) nx = -1;
+        if (top && !bottom) ny = 1; else if (!top && bottom) ny = -1;
+        
+        // Push out
+        if (nx !== 0) {
+          p.position.x += nx * res;
+          p.velocity.x *= -restitution;
+        }
+        if (ny !== 0) {
+          p.position.y += ny * res;
+          p.velocity.y *= -restitution;
+        }
+        
+        // Safety push if stuck
+        if (nx === 0 && ny === 0) {
+          p.position.y -= res;
+          p.velocity.y *= -restitution;
+        }
       }
     }
   }

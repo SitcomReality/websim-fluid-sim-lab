@@ -19,6 +19,13 @@ export class ParticleSystem {
     this.particles = [];
     this.outlets = [];
     this.drains = [];
+    this.initWallGrid();
+  }
+
+  initWallGrid() {
+    this.cols = Math.ceil(Config.WIDTH / Config.GRID_RESOLUTION);
+    this.rows = Math.ceil(Config.HEIGHT / Config.GRID_RESOLUTION);
+    this.wallGrid = new Uint8Array(this.cols * this.rows);
   }
   
   addParticle(x, y, isStatic = false) {
@@ -39,6 +46,24 @@ export class ParticleSystem {
   
   clear() {
     this.particles = [];
+    this.wallGrid.fill(0);
+  }
+
+  setWall(x, y, value = 1) {
+    const gx = Math.floor(x / Config.GRID_RESOLUTION);
+    const gy = Math.floor(y / Config.GRID_RESOLUTION);
+    if (gx >= 0 && gx < this.cols && gy >= 0 && gy < this.rows) {
+      this.wallGrid[gy * this.cols + gx] = value;
+    }
+  }
+
+  isWall(x, y) {
+    const gx = Math.floor(x / Config.GRID_RESOLUTION);
+    const gy = Math.floor(y / Config.GRID_RESOLUTION);
+    if (gx >= 0 && gx < this.cols && gy >= 0 && gy < this.rows) {
+      return this.wallGrid[gy * this.cols + gx] === 1;
+    }
+    return false;
   }
   
   addObstacle(obstacle) {

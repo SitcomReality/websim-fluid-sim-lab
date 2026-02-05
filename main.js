@@ -91,6 +91,13 @@ class FluidSimLab {
     // Render
     this.renderer.render();
     
+    // Render Gizmos (Walls, Outlets, Drains)
+    if (!this.gizmoRenderer) {
+      const overlay = document.getElementById('overlay');
+      this.gizmoRenderer = new GizmoRenderer(overlay, this.particleSystem);
+    }
+    this.gizmoRenderer.render();
+    
     // Update debug info
     this.debugPanel.update({
       particles: this.particleSystem.particles.length,

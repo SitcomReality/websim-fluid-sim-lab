@@ -95,23 +95,33 @@ export class SPHSolver {
   
   handleBoundaries() {
     const restitution = 0.3;
+    const r = Config.PARTICLE_RADIUS;
     
     for (const p of this.particleSystem.particles) {
-      if (p.position.y > Config.HEIGHT - Config.PARTICLE_RADIUS) {
-        p.position.y = Config.HEIGHT - Config.PARTICLE_RADIUS;
+      if (p.isStatic) continue;
+
+      if (p.position.y > Config.HEIGHT - r) {
+        p.position.y = Config.HEIGHT - r;
+        p.velocity.y *= -restitution;
+      } else if (p.position.y < r) {
+        p.position.y = r;
         p.velocity.y *= -restitution;
       }
-      if (p.position.y < Config.PARTICLE_RADIUS) {
-        p.position.y = Config.PARTICLE_RADIUS;
+
+      if (p.position.x > Config.WIDTH - r) {
+        p.position.x = Config.WIDTH - r;
+        p.velocity.x *= -restitution;
+      } else if (p.position.x < r) {
+        p.position.x = r;
+        p.velocity.x *= -restitution;
+      }
+
+      // Grid Walls
+      if (this.particleSystem.isWall(p.position.x, p.position.y)) {
+        const res = Config.GRID_RESOLUTION;
+        // Simple ejection
+        p.position.y -= res;
         p.velocity.y *= -restitution;
-      }
-      if (p.position.x > Config.WIDTH - Config.PARTICLE_RADIUS) {
-        p.position.x = Config.WIDTH - Config.PARTICLE_RADIUS;
-        p.velocity.x *= -restitution;
-      }
-      if (p.position.x < Config.PARTICLE_RADIUS) {
-        p.position.x = Config.PARTICLE_RADIUS;
-        p.velocity.x *= -restitution;
       }
     }
   }

@@ -22,6 +22,17 @@ export class GizmoRenderer {
     const height = window.innerHeight;
     
     ctx.clearRect(0, 0, width, height);
+
+    // Draw Wall Grid
+    const res = Config.GRID_RESOLUTION;
+    ctx.fillStyle = 'rgba(100, 100, 100, 0.5)';
+    for (let y = 0; y < this.particleSystem.rows; y++) {
+      for (let x = 0; x < this.particleSystem.cols; x++) {
+        if (this.particleSystem.wallGrid[y * this.particleSystem.cols + x] === 1) {
+          ctx.fillRect(x * res, y * res, res, res);
+        }
+      }
+    }
     
     // Draw Outlets (Green)
     ctx.strokeStyle = 'rgba(100, 255, 100, 0.8)';

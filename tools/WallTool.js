@@ -64,9 +64,17 @@ export class WallTool {
   }
 
   placeWall(x, y) {
-    // Add multiple static particles to form a thicker wall
-    const radius = Config.PARTICLE_RADIUS;
-    this.particleSystem.addParticle(x, y, true);
+    // Fill a small area to make drawing feel more natural
+    const brushSize = 1;
+    for (let i = -brushSize; i <= brushSize; i++) {
+      for (let j = -brushSize; j <= brushSize; j++) {
+        this.particleSystem.setWall(
+          x + i * Config.GRID_RESOLUTION, 
+          y + j * Config.GRID_RESOLUTION, 
+          1
+        );
+      }
+    }
   }
   
   update(dt) {}
