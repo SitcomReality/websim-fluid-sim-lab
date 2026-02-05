@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Fluid Sim Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  
+  <div id="toolbar">
+    <button data-tool="stream" class="active">Stream</button>
+    <button data-tool="drain">Drain</button>
+    <button data-tool="wall">Wall</button>
+    <button data-tool="outlet">Outlet</button>
+    <button data-tool="erase">Erase</button>
+  </div>
+
+  <div id="controls">
+    <button id="clearBtn">Clear</button>
+    <button id="toggleDebug">Stats</button>
+    <select id="solverSelect">
+      <option value="pbf">PBF</option>
+      <option value="sph">SPH</option>
+    </select>
+    <select id="rendererSelect">
+      <option value="particle">Particles</option>
+      <option value="metaball">Metaballs</option>
+    </select>
+  </div>
+
+  <div id="debug" class="hidden">
+    <div id="stats"></div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
